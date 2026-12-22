@@ -1378,7 +1378,14 @@ public static class CityPakBuilder
     {
         EditorSceneManager.OpenScene(ScenePath);
         foreach (var g in Resources.FindObjectsOfTypeAll<GameObject>())
-            if (g.name == "Kaiju" && g.scene.path == ScenePath) g.SetActive(true);
+            if (g.name == "Kaiju" && g.scene.path == ScenePath)
+            {
+                g.SetActive(true);
+                // CITYPAK_HIDE_KAIJU=1 keeps the kaiju a surprise in README shots
+                // (it stays active so its eye camera still renders).
+                if (Environment.GetEnvironmentVariable("CITYPAK_HIDE_KAIJU") == "1")
+                    foreach (var r in g.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+            }
         // Show some lights so the previews are not all dark.
         foreach (var m in AssetDatabase.FindAssets("t:Material", new[] { MatDir.TrimEnd('/') }))
         {

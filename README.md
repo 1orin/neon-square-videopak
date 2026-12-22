@@ -1,6 +1,8 @@
 # Neon Square
 
-Neon Square is a videopak for the teenage engineering OP-Z. It is a grayscale, black-and-white night city: one central square, a ring of buildings, and a skyline that fades into the haze. The windows, street lamps and sky flash in time with your OP-Z tracks. The only colour comes from the effects and from the red eyes of the kaiju that walks in from the north.
+Neon Square is a videopak for the teenage engineering OP-Z. It is a grayscale, black-and-white night city: one central square, a ring of buildings, and a skyline that fades into the haze. The windows, street lamps and sky flash in time with your OP-Z tracks. The only colour comes from the effects. Mostly.
+
+Keep an eye on the haze to the north. The city is not as empty as it looks, and something out there seems to like the bass.
 
 ![The ten cameras](docs/cameras.png)
 
@@ -42,7 +44,7 @@ Neon Square listens to the OP-Z on its standard MIDI channels.
 | Kick (1) | The four corner towers, the street lamps and their light pools, and a faint sky flash |
 | Snare (2) | A second set of windows on the corner towers, the factory blocks, and a strong sky flash |
 | Perc (3) | The small houses around the square |
-| Bass (5) | The offices in the second ring, and the kaiju's eyes |
+| Bass (5) | The offices in the second ring, and something further out |
 | Lead (6) | Half of the distant skyline |
 | Chord (8) | The other half of the skyline |
 
@@ -58,9 +60,9 @@ Black keys switch cameras. White keys apply effects while they are held, and sev
 | Black 2 | Low in the square, looking up at the towers |
 | Black 3 | Drone circling the square |
 | Black 4 | Rooftop of the kick tower |
-| Black 5 | Street level, with the kaiju on the right |
+| Black 5 | Street level, looking north up the avenue |
 | Black 6 | Close orbit around the kick tower |
-| Black 7 | Kaiju's eye view (also brings the kaiju in) |
+| Black 7 | Something is watching the square. Press it and see |
 | Black 8 | Street cruise down the east avenue (restarts on each press) |
 | Black 9 | Security camera on the corner of the square |
 | Black 10 | Sky drop from high above (restarts on each press) |
@@ -76,7 +78,7 @@ Black keys switch cameras. White keys apply effects while they are held, and sev
 | White 10 | Hologram contour lines |
 | White 11 | Thermal camera |
 | White 12 | Strobe on the snare |
-| White 13 | Kaiju on or off |
+| White 13 | Wake the north. Press again to let it sleep |
 
 The key layout assumes track 16 is at its default octave, with the leftmost key sending MIDI note 53 (F3). If the keys respond but everything lands one octave off, shift the octave on track 16.
 
@@ -99,7 +101,7 @@ Steps:
 
 What is where:
 
-- `Assets/CityPak/Editor/CityPakBuilder.cs` builds the whole scene: layout, materials, cameras, the kaiju, and the Klak patches that connect the OP-Z to the lights, cameras and effects. Track channels, key layout and most settings are constants at the top.
+- `Assets/CityPak/Editor/CityPakBuilder.cs` builds the whole scene: layout, materials, cameras, whatever lives in the haze, and the Klak patches that connect the OP-Z to the lights, cameras and effects. Track channels, key layout and most settings are constants at the top.
 - `Assets/CityPak/Editor/CityPakExport.cs` packages the scene as a `.zpak`, the same way videolab's Build Videopaks window does.
 - `Assets/CityPak/Shaders` holds the grayscale city shader, the sky, and the custom effects.
 - Everything else in `Assets` is [videolab](https://github.com/teenageengineering/videolab) 1.3.3, with one fix so its SVG importer compiles on Unity 2018.4.
